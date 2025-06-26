@@ -1,0 +1,26 @@
+<h1>Create Booking</h1>
+<h3>Flight Details</h3>
+<p>From: <%= @flight.departure_airport.code %></p>
+<p>To: <%= @flight.arrival_airport.code %></p>
+<p>Date: <%= @flight.start_datetime.strftime("%B %d, %Y") %></p>
+
+<hr>
+
+<%= form_with(model: @booking, local: true) do |form| %>
+  <%= form.hidden_field :flight_id, value: @flight.id %>
+
+  <h2>Passenger Details</h2>
+  <%= form.fields_for :passengers do |passenger_form| %>
+    <div>
+      <%= passenger_form.label :name %>
+      <%= passenger_form.text_field :name %>
+    </div>
+    <div>
+      <%= passenger_form.label :email %>
+      <%= passenger_form.email_field :email %>
+    </div>
+    <hr>
+  <% end %>
+
+  <%= form.submit "Create Booking" %>
+<% end %>

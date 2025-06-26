@@ -1,0 +1,18 @@
+<%= form_with(url: new_booking_path, method: :get, local: true) do |form| %>
+  <%# Hidden field to pass the number of passengers to the next step %>
+  <%= form.hidden_field :num_tickets, value: params[:num_tickets] %>
+
+  <% @search_results.each do |flight| %>
+    <div>
+      <%= form.radio_button :flight_id, flight.id %>
+      <%= form.label "flight_id_#{flight.id}" do %>
+        <span>From: <%= flight.departure_airport.code %></span>
+        <span>To: <%= flight.arrival_airport.code %></span>
+        <span>Date: <%= flight.start_datetime.strftime("%B %d, %Y") %></span>
+        <span>Time: <%= flight.start_datetime.strftime("%I:%M %p") %></span>
+      <% end %>
+    </div>
+  <% end %>
+
+  <%= form.submit "Select Flight" %>
+<% end %>

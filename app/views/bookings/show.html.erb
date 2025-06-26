@@ -1,0 +1,16 @@
+<h1>Booking Confirmation</h1>
+<p><%= notice %></p>
+
+<h3>Flight Details</h3>
+<p>From: <%= @booking.flight.departure_airport.code %></p>
+<p>To: <%= @booking.flight.arrival_airport.code %></p>
+<p>Date: <%= @booking.flight.start_datetime.strftime("%B %d, %Y") %></p>
+
+<hr>
+
+<h3>Passenger Information</h3>
+<ul>
+  <% @booking.passengers.each do |passenger| %>
+    <li>Name: <%= passenger.name %>, Email: <%= passenger.email %></li>
+  <% end %>
+</ul>
